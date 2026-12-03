@@ -1699,7 +1699,7 @@
   },
   {
    "path": "code/runner/adapters/claude_adapter.py",
-   "bytes": 21085,
+   "bytes": 20693,
    "sha256": "f7a6c40823cd2869fcbec068cfc1285f95766961c5a5295d7fc9ea459e6af422"
   },
   {
@@ -1714,7 +1714,7 @@
   },
   {
    "path": "code/runner/adapters/openclaw_adapter.py",
-   "bytes": 82464,
+   "bytes": 80926,
    "sha256": "8da5dc8bffb3d4d8f5619ad09043bf1d364ef76740c9efbb2cccefe7218ae231"
   },
   {
@@ -1784,12 +1784,12 @@
   },
   {
    "path": "code/runner/llm_cover.py",
-   "bytes": 6728,
+   "bytes": 6568,
    "sha256": "3d7682437471fba4dd0afcd042327408959e226fb7ad1007e5f62a150d9e990f"
   },
   {
    "path": "code/runner/llm_judge.py",
-   "bytes": 9224,
+   "bytes": 9016,
    "sha256": "393da60686b9ca9778cc186608a26f3f95aaced16cb8d471c46653e96bba80ef"
   },
   {
@@ -1874,7 +1874,7 @@
   },
   {
    "path": "code/runner/personas.py",
-   "bytes": 12824,
+   "bytes": 12635,
    "sha256": "3cd9c71ad870063fe2c2de140aa894e34366a8d4dc70cbc30b552ded49873a6b"
   },
   {
@@ -2020,7 +2020,7 @@
   {
    "path": "docs/RELEASE_RECORD.md",
    "bytes": 3056,
-   "sha256": "e006cc73b453c85b5158ccf32542a1bd87771926320bd41201a84c2e243dfb03"
+   "sha256": "e832a6b92732127df02bdb8eeb6e22330d9225a5761c43ade7c5917c248f9bb5"
   },
   {
    "path": "docs/REPRODUCTION.md",
@@ -2050,7 +2050,7 @@
   {
    "path": "docs/zh-CN/GITHUB_PUBLISHING.md",
    "bytes": 5710,
-   "sha256": "7ca2f2d37495b1bd9de5f1a93295acd0851fa7df1b5bbdb989bc39afe801fdbb"
+   "sha256": "e30ac8f7b8c774a8fb4eab2474c76d1000a08c9c41679f6f2133209a7524dac5"
   },
   {
    "path": "docs/zh-CN/README.md",
@@ -2071,6 +2071,16 @@
    "path": "docs/zh-CN/SECURITY_AND_LICENSING.md",
    "bytes": 4300,
    "sha256": "fa643125f50bd0aea43444eb25952af088cdf275f12bf4c8ba16d18ddbd8308e"
+  },
+  {
+   "path": "reproduction/browser-probe.png",
+   "bytes": 31637,
+   "sha256": "f3f45db65ee51a59c0472044e47e27c4f1bb06e3da68deced412c5cf53405bb0"
+  },
+  {
+   "path": "reproduction/github_api_upload.py",
+   "bytes": 7402,
+   "sha256": "f697f778fdb22c60419b08103c494f1623e6df5cb7e14ae7dab9a56640759322"
   },
   {
    "path": "requirements-analysis.txt",

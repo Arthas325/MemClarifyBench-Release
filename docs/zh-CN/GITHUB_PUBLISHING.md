@@ -2,7 +2,7 @@
 
 主地址：[`Arthas325/MemClarifyBench-Release`](https://github.com/Arthas325/MemClarifyBench-Release)。此仓库是公开 benchmark 的主入口，并承载 Releases 的版本资产。
 
-当前 `main` 的文档与在线运行修复提交为 `d93bcfc157bd5f2e7fe689913a5955f4bcc5004f`，GitHub Actions run [47055827573](https://github.com/Arthas325/MemClarifyBench-Release/actions/runs/47055827573) 在 Python 3.12、3.13 上通过。已发布的不可变版本标签仍为 `v1.0.0`（提交 `9374e88`）；`v1.0.0` Release 归档不会随 `main` 文档更新而被重写。若需要以新的在线运行入口形成新的不可变归档，应另发一个明确版本（如 `v1.0.1`），不要静默移动旧 tag。
+当前 `main` 的文档与在线运行入口提交为 `757089dea2b499de99f14e1b79a9f07c90701cc0`，GitHub Actions run [47057869473](https://github.com/Arthas325/MemClarifyBench-Release/actions/runs/47057869473) 在 Python 3.12、3.13 上通过。已发布的不可变版本标签仍为 `v1.0.0`（提交 `9374e88`）；`v1.0.0` Release 归档不会随 `main` 文档更新而被重写。若需要以新的在线运行入口形成新的不可变归档，应另发一个明确版本（如 `v1.0.1`），不要静默移动旧 tag。
 
 论文投稿期更面向审稿人的本地归档应单独保存；不要把内部来源映射、历史原始轨迹、发布协调文件、凭据或 ZIP 副本提交到 GitHub Git 树。
 
