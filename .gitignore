@@ -1,0 +1,18 @@
+.env
+.DS_Store
+Thumbs.db
+__pycache__/
+*.py[cod]
+.pytest_cache/
+repro_venv/
+.reproduction/
+release/
+
+# Internal source-to-release trace; not part of the public GitHub tree.
+reproduction/source_snapshot/
+
+# Scratch runs, caches, and regenerated tables remain outside formal results.
+reproduction/work/*
+!reproduction/work/.gitkeep
+reproduction/cache/
+reproduction/generated/
