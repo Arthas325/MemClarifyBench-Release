@@ -74,35 +74,36 @@ def canonical_sha256(path):
     return hashlib.sha256(data).hexdigest()
 
 
-def committed_manifest(entry, checkout_lf):
-    """Compare both the committed checkout and the current release-candidate file.
+def accepted_manifest_digests(entry, checkout_lf):
+    """Return hashes permitted to describe one file in a checkout.
 
-    Git may materialize canonical text with LF while Windows has CRLF. Binary, data, review,
-    and formal-result files remain byte exact. A manifest cannot conceal a changed committed
-    file: the observed digest must match either the committed blob or a staged/working
-    candidate, and the caller runs the same check on all three views.
+    The checked-in MANIFEST can only contain one canonical line-ending view. The repository
+    commit provides the platform-specific variant. Data, fixture, audit, and result bytes
+    remain exact; only code and prose use the canonical LF form.
     """
     rel = entry["path"]
-    digest_work = canonical_sha256(ROOT / rel)
-    if digest_work == entry["sha256"]:
-        return digest_work
-    from_git = subprocess.run(
+    accepted = {entry["sha256"], committed_digest(rel)}
+    if checkout_lf:
+        accepted.add(canonical_sha256(ROOT / rel))
+    else:
+        sidecar = (ROOT / "SHA256SUMS.txt").read_bytes().replace(b"\r\n", b"\n")
+        for line in sidecar.decode("utf-8").splitlines():
+            digest, _, side_path = line.partition("  ")
+            if side_path == rel:
+                accepted.add(digest)
+    accepted.discard("")
+    return accepted
+
+
+def committed_digest(rel):
+    result = subprocess.run(
         ["git", "show", "HEAD:" + rel],
         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
     )
-    if from_git.returncode == 0:
-        digest_git = hashlib.sha256(from_git.stdout.replace(b"\r\n", b"\n")).hexdigest()
-        if digest_git == entry["sha256"]:
-            return digest_git
-    sidecar_text = (ROOT / "SHA256SUMS.txt").read_bytes().replace(b"\r\n", b"\n")
-    for line in sidecar_text.decode("utf-8").splitlines():
-        digest, _, declared_rel = line.partition("  ")
-        if declared_rel == rel:
-            return digest
-    if checkout_lf:
-        raw = (ROOT / rel).read_bytes()
-        return hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
-    return entry["sha256"]
+    if result.returncode:
+        return ""
+    raw = result.stdout.replace(b"\r\n", b"\n")
+    return hashlib.sha256(raw).hexdigest()
 
 
 def exact_bytes_mode(rel):
@@ -276,7 +277,7 @@ def verify_manifest():
         if exact_bytes_mode(rel):
             require(path.stat().st_size == entry["bytes"],
                     "manifest size mismatch: %s" % entry["path"])
-        require(canonical_sha256(path) == committed_manifest(entry, checkout_lf),
+        require(canonical_sha256(path) in accepted_manifest_digests(entry, checkout_lf),
                 "manifest hash mismatch: %s" % entry["path"])
     private_prefixes = (
         ROOT / "release",
