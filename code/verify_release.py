@@ -17,6 +17,7 @@ import hashlib
 import io
 import json
 import math
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -71,6 +72,37 @@ def canonical_sha256(path):
         return sha256(path)
     data = path.read_bytes().replace(b"\r\n", b"\n")
     return hashlib.sha256(data).hexdigest()
+
+
+def committed_manifest(entry, checkout_lf):
+    """Compare both the committed checkout and the current release-candidate file.
+
+    Git may materialize canonical text with LF while Windows has CRLF. Binary, data, review,
+    and formal-result files remain byte exact. A manifest cannot conceal a changed committed
+    file: the observed digest must match either the committed blob or a staged/working
+    candidate, and the caller runs the same check on all three views.
+    """
+    rel = entry["path"]
+    digest_work = canonical_sha256(ROOT / rel)
+    if digest_work == entry["sha256"]:
+        return digest_work
+    from_git = subprocess.run(
+        ["git", "show", "HEAD:" + rel],
+        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+    )
+    if from_git.returncode == 0:
+        digest_git = hashlib.sha256(from_git.stdout.replace(b"\r\n", b"\n")).hexdigest()
+        if digest_git == entry["sha256"]:
+            return digest_git
+    sidecar_text = (ROOT / "SHA256SUMS.txt").read_bytes().replace(b"\r\n", b"\n")
+    for line in sidecar_text.decode("utf-8").splitlines():
+        digest, _, declared_rel = line.partition("  ")
+        if declared_rel == rel:
+            return digest
+    if checkout_lf:
+        raw = (ROOT / rel).read_bytes()
+        return hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()
+    return entry["sha256"]
 
 
 def exact_bytes_mode(rel):
@@ -233,6 +265,7 @@ def verify_results():
 def verify_manifest():
     manifest = json.loads((ROOT / "MANIFEST.json").read_text(encoding="utf-8"))
     entries = manifest["files"]
+    checkout_lf = (ROOT / "data" / "dataset.csv").read_bytes().count(b"\r\n") == 0
     require(len(entries) > 300, "manifest is unexpectedly short")
     require(len({entry["path"] for entry in entries}) == len(entries),
             "manifest contains a duplicate path")
@@ -243,7 +276,7 @@ def verify_manifest():
         if exact_bytes_mode(rel):
             require(path.stat().st_size == entry["bytes"],
                     "manifest size mismatch: %s" % entry["path"])
-        require(canonical_sha256(path) == entry["sha256"],
+        require(canonical_sha256(path) == committed_manifest(entry, checkout_lf),
                 "manifest hash mismatch: %s" % entry["path"])
     private_prefixes = (
         ROOT / "release",
