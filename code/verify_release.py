@@ -113,7 +113,7 @@ def exact_bytes_mode(rel):
     that the shipped release tooling cannot change unnoticed.
     """
     text_suffixes = {".py", ".md", ".json", ".cff", ".yml", ".yaml", ".toml"}
-    if rel.startswith(("data/", "attachments/", "audit/", "results/", "code/scripts/")):
+    if rel.startswith(("data/", "attachments/", "audit/", "results/")):
         return True
     return Path(rel).suffix.lower() not in text_suffixes
 

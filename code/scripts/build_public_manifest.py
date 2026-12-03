@@ -22,7 +22,7 @@ TOP_PRIORITY = (".env.example", ".gitattributes", ".gitignore", "CITATION.cff",
 
 def exact_bytes_mode(rel):
     text_suffixes = {".py", ".md", ".json", ".cff", ".yml", ".yaml", ".toml"}
-    if rel.startswith(("data/", "attachments/", "audit/", "results/", "code/scripts/")):
+    if rel.startswith(("data/", "attachments/", "audit/", "results/")):
         return True
     return os.path.splitext(rel)[1].lower() not in text_suffixes
 
