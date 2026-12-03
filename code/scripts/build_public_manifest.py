@@ -22,10 +22,6 @@ TOP_PRIORITY = (".env.example", ".gitattributes", ".gitignore", "CITATION.cff",
 
 def exact_bytes_mode(rel):
     text_suffixes = {".py", ".md", ".json", ".cff", ".yml", ".yaml", ".toml"}
-    if rel.startswith(("data/", "attachments/", "audit/", "results/")):
-        return True
-    if os.path.basename(rel) in {".gitattributes", ".gitignore", ".env.example"}:
-        return False
     return os.path.splitext(rel)[1].lower() not in text_suffixes
 
 
@@ -58,8 +54,18 @@ def git_public_paths():
         if raw:
             rel = raw.decode("utf-8")
             full = os.path.join(ROOT, rel)
-            if rel not in MANIFEST_NAMES and os.path.isfile(full):
-                paths.append(full)
+            if rel in MANIFEST_NAMES or not os.path.isfile(full):
+                continue
+            # .gitignore is not inherited from a staged target after a local materialization
+            # step. Apply the public-tree boundary explicitly, not only through Git's status.
+            normalized = rel.replace("\\", "/")
+            if normalized in (".env",) or normalized.startswith((
+                    "release/", "reproduction/source_snapshot/", "reproduction/work/",
+                    "reproduction/cache/", "reproduction/generated/")):
+                continue
+            if normalized.startswith("code/runstore/"):
+                continue
+            paths.append(full)
     return sorted(set(paths), key=lambda p: os.path.relpath(p, ROOT).replace(os.sep, "/"))
 
 

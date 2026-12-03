@@ -27,3 +27,5 @@ jobs:
         run: python -m unittest discover -s code/tests -v
       - name: Check batch preview
         run: python run.py runner.par_batch --cases 1 --conditions NoMem --agent codex --check --jobs 1
+      - name: Check C3 launch wiring
+        run: python run.py runner.par_batch --cases 1 --conditions Oracle-P --agent codex --injection mcp --check --jobs 1

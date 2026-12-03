@@ -235,7 +235,7 @@ scenario: 用户是电商平台推荐算法工程师，负责推荐策略与模�
 开跑、审阅和发布前运行：
 
 ```bash
-python scripts/check_dataset.py
+python -m code.scripts.check_dataset
 ```
 
 该检查核对 CSV 编码与列、M 与 P 及 I 答案的绑定、附件目录是否夹带答案材料和附件规格-文件覆盖。当前结果为：200 个连续 case；1,023 点；360 个 M 与 360 条 P 一对一绑定；663 个 I 均有非空答案；1,152 条记忆；128 个附件规格与 `attachments/files/id_<N>/` 文件覆盖一致。

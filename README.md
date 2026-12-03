@@ -6,6 +6,8 @@ Primary public repository: https://github.com/Arthas325/MemClarifyBench-Release
 
 ## Start here
 
+- [Quickstart](docs/QUICKSTART.md): configure the control model and harness, probe, run a scored pair, and inspect results.
+- [中文快速开始](docs/QUICKSTART.zh-CN.md) and [中文文档索引](docs/zh-CN/README.md): complete Chinese setup, reproduction, results, and maintenance guidance.
 - [Dataset card](docs/DATASET_CARD.md): composition, fields, provenance, audit scope, and known limitations.
 - [Evaluation protocol](docs/EVALUATION_PROTOCOL.md): conditions, prompts, pairing, metrics, and reporting rules.
 - [Reproduction guide](docs/REPRODUCTION.md): offline checks, a one-case live probe, full runs, and formal-table boundaries.
@@ -23,11 +25,12 @@ data/
   persona_coarse.json         Fixed simulator reference answers
 attachments/files/id_<N>/    321 synthetic office files for 128 cases
 code/
-  runner/                     Harness adapters and the question/judging chain
+  runner/                     Harness adapters, execution, and question/judging chain
   scripts/check_dataset.py    Dataset and attachment structural checks
   scripts/build_master_analysis.py
   verify_release.py           Offline package verification
   tests/                      Offline contract tests
+requirements-live.txt         Dependencies for live runs and C3 MCP
 results/formal/               Seven formal result CSVs and seed provenance
 audit/human_review/           40-case human review report, records, and metrics
 reproduction/                 Reproduction logs; generated outputs stay out of formal/
@@ -45,6 +48,8 @@ python run.py runner.par_batch --cases 1 --conditions NoMem --agent codex --chec
 ```
 
 The fourth command only prints the configuration fingerprint and planned unit count; it does not call a model. GitHub publishing and release instructions are in [GITHUB_PUBLISHING.md](docs/GITHUB_PUBLISHING.md).
+
+For a live run, install `requirements-live.txt`, configure the control endpoint and one harness, then run the configuration probe before a benchmark unit. See [Quickstart](docs/QUICKSTART.md). The repository never auto-loads `.env`; use the process environment or `python run.py --env-file private.env ...`. Keep run output outside the Git tree with `EXP_ROOT` and `EXP_CACHE_DIR`.
 
 The formal results are the files in `results/formal/`. A rerun of the analysis script defaults to writing under `reproduction/generated/actual/` because raw model traces are intentionally not distributed. See [Reproduction guide](docs/REPRODUCTION.md) before attempting a live rerun.
 

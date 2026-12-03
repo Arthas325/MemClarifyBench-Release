@@ -9,12 +9,14 @@ The private source audit file, generated ZIPs, credentials, caches, and raw trac
 | Item | Location |
 |---|---|
 | Public repository | https://github.com/Arthas325/MemClarifyBench-Release |
+| Quickstart (English / Chinese) | [`docs/QUICKSTART.md`](QUICKSTART.md) / [`docs/QUICKSTART.zh-CN.md`](QUICKSTART.zh-CN.md) |
+| Chinese documentation index | [`docs/zh-CN/README.md`](zh-CN/README.md) |
 | Dataset card | [`docs/DATASET_CARD.md`](DATASET_CARD.md) |
 | Reproduction guide | [`docs/REPRODUCTION.md`](REPRODUCTION.md) |
 | Results summary | [`docs/RESULTS.md`](RESULTS.md) |
 | Downloadable v1.0 archive | GitHub Releases, tag `v1.0.0` |
 
-The package attribution is Xinyan Hu. The first release commit is `3f15d3a` on `main`.
+The package attribution is Xinyan Hu. Public commits use `Xinyan Hu <1802722861@qq.com>`.
 
 ## 2. Verify before publishing
 
@@ -25,9 +27,10 @@ python verify_release.py
 python -m code.scripts.check_dataset
 python -m unittest discover -s code/tests -v
 python run.py runner.par_batch --cases 1 --conditions NoMem --agent codex --check --jobs 1
+python run.py --env-file private.env runner.par_batch --cases 1 --conditions NoMem --agent codex --probe --jobs 1
 ```
 
-The final command is a read-only preview and makes no model call. The GitHub Actions workflow runs the first three checks on Python 3.12 and 3.13.
+The fifth command requires private configuration; it checks the control endpoint and Codex/provider wiring without running a benchmark case. The first four are read-only or offline. The GitHub Actions workflow runs the offline checks on Python 3.12 and 3.13.
 
 ## 3. Future updates
 

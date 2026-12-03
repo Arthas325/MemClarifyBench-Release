@@ -82,7 +82,7 @@ def accepted_manifest_digests(entry, checkout_lf):
     remain exact; only code and prose use the canonical LF form.
     """
     rel = entry["path"]
-    accepted = {entry["sha256"], committed_digest(rel)}
+    accepted = {entry["sha256"]} | committed_digests(rel)
     if checkout_lf:
         accepted.add(canonical_sha256(ROOT / rel))
     else:
@@ -95,15 +95,18 @@ def accepted_manifest_digests(entry, checkout_lf):
     return accepted
 
 
-def committed_digest(rel):
+def committed_digests(rel):
+    """Hashes of the committed blob and its canonical (LF) text view, if they differ."""
     result = subprocess.run(
         ["git", "show", "HEAD:" + rel],
         stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
     )
     if result.returncode:
-        return ""
-    raw = result.stdout.replace(b"\r\n", b"\n")
-    return hashlib.sha256(raw).hexdigest()
+        return set()
+    out = {hashlib.sha256(result.stdout).hexdigest()}
+    if not exact_bytes_mode(rel):
+        out.add(hashlib.sha256(result.stdout.replace(b"\r\n", b"\n")).hexdigest())
+    return out
 
 
 def exact_bytes_mode(rel):
@@ -113,10 +116,6 @@ def exact_bytes_mode(rel):
     that the shipped release tooling cannot change unnoticed.
     """
     text_suffixes = {".py", ".md", ".json", ".cff", ".yml", ".yaml", ".toml"}
-    if rel.startswith(("data/", "attachments/", "audit/", "results/")):
-        return True
-    if Path(rel).name in {".gitattributes", ".gitignore", ".env.example"}:
-        return False
     return Path(rel).suffix.lower() not in text_suffixes
 
 
@@ -279,23 +278,49 @@ def verify_manifest():
         if exact_bytes_mode(rel):
             require(path.stat().st_size == entry["bytes"],
                     "manifest size mismatch: %s" % entry["path"])
-        require(canonical_sha256(path) in accepted_manifest_digests(entry, checkout_lf),
+        # Markdown under attachments/ is a benchmark fixture whose internal CRLF is data, not
+        # a checkout style. It is still bound to the exact committed blob. Public prose and
+        # source code keep the canonical LF check.
+        fixture_text = rel.startswith("attachments/files/") and path.suffix.lower() == ".md"
+        digest = (sha256(path) if fixture_text else canonical_sha256(path))
+        require(digest in accepted_manifest_digests(entry, checkout_lf),
                 "manifest hash mismatch: %s" % entry["path"])
-    private_prefixes = (
-        ROOT / "release",
-        ROOT / "reproduction" / "source_snapshot",
-    )
-    actual = {
-        p.relative_to(ROOT).as_posix()
-        for p in ROOT.rglob("*")
+    # The Git tree, not this local mirror, defines the public file set. Symbols and scratch
+    # directories are excluded so a local live run cannot make an otherwise valid checkout
+    # fail its public-manifest check.
+    actual = {ROOT / e["path"] for e in entries if (ROOT / e["path"]).is_file()}
+    for special in (ROOT / "reproduction" / "work" / ".gitkeep",):
+        if special.is_file():
+            actual.add(special)
+    public_roots = {"data", "attachments", "audit", "results", "code", "docs", ".github"}
+    extras = {
+        p for p in ROOT.rglob("*")
         if p.is_file()
         and ".git" not in p.parts
         and p.name not in {"MANIFEST.json", "SHA256SUMS.txt"}
-        and not any(p == prefix or prefix in p.parents for prefix in private_prefixes)
-        and "__pycache__" not in p.parts
+        and not p.name.startswith(".")
+        and p.relative_to(ROOT).parts[0] in public_roots
+        and any(part in public_roots for part in p.relative_to(ROOT).parts)
+        and not any(part in {"__pycache__", ".pytest_cache", ".claims", "work", "cache",
+                             "runs", "runstore", "batches", "scores", "generated",
+                             "source_snapshot"}
+                    for part in p.relative_to(ROOT).parts)
         and p.suffix not in {".pyc", ".pyo"}
     }
-    require(actual == {e["path"] for e in entries},
+    extras |= {
+        p for p in ROOT.iterdir()
+        if p.is_file() and p.name not in {"MANIFEST.json", "SHA256SUMS.txt"}
+    }
+    extras |= {
+        p for p in (ROOT / ".github").rglob("*")
+        if p.is_file() and "__pycache__" not in p.parts
+    } if (ROOT / ".github").is_dir() else set()
+    public_work_file = ROOT / "reproduction" / "work" / ".gitkeep"
+    expected = {e["path"] for e in entries}
+    if public_work_file.is_file():
+        expected.add("reproduction/work/.gitkeep")
+    manifest_paths = {p.relative_to(ROOT).as_posix() for p in actual | extras}
+    require(manifest_paths == expected,
             "manifest file set differs from the package contents")
 
 

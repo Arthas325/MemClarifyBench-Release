@@ -11,7 +11,7 @@ data/**/*.json -text
 *.ps1 text eol=lf
 README text eol=lf
 LICENSE-* text eol=lf
-requirements-analysis.txt text eol=lf
+requirements-*.txt text eol=lf
 .env.example text eol=lf
 .gitignore text eol=lf
 

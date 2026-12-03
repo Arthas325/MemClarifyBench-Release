@@ -26,7 +26,7 @@ All 200 cases contain both M and I points. There is no pure-M or pure-I case.
 
 The 7 first-level task types cover document editing, data analysis, technical work, meetings and coordination, content creation, information synthesis, and project execution. There are 31 second-level task types. The Python release verifies the counts above and the 128-case attachment index.
 
-The attachments are synthetic `.docx`, `.xlsx`, `.csv`, `.txt`, `.pdf`, `.pptx`, `.md`, and `.yaml` files. They contain business materials, not answers to the ambiguity points. The package includes an explicit leak guard in `code/scripts/check_dataset.py`.
+The attachments are synthetic `.docx`, `.xlsx`, `.csv`, `.txt`, `.pdf`, `.pptx`, `.md`, and `.yaml` files. They contain business materials, not answers to the ambiguity points. The package includes an explicit leak guard in `code/scripts/check_dataset.py`. Run it as `python -m code.scripts.check_dataset` from the repository root.
 
 ## 3. Field contract
 
@@ -74,6 +74,8 @@ The 40-case human review covers 198 dataset points and 118 independently written
 This is a targeted audit subset, not a probability sample of the 200 cases and not an independent duplicate annotation study. No Cohen's kappa for M/I relabeling is reported or claimed. Read the [human review report](../audit/human_review/Human_Review_Report.docx) for design and scope.
 
 ## 6. Recommended use
+
+The complete live-run setup and scoring sequence is in [QUICKSTART.md](QUICKSTART.md); field-level Chinese semantics and construction details are in [data/dataset_guide_zh.md](../data/dataset_guide_zh.md).
 
 Use the benchmark for within-case comparisons among memory conditions and harness configurations under one fixed protocol. Report absolute and paired metrics separately. Pair each treated case with the same case's NoMem run and state the exact number of complete pairs.
 
