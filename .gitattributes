@@ -6,6 +6,7 @@
 *.yaml text eol=lf
 *.cff text eol=lf
 *.json text eol=lf
+data/attachment_index/** -text
 *.toml text eol=lf
 *.ps1 text eol=lf
 README text eol=lf
