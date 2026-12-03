@@ -24,6 +24,8 @@ def exact_bytes_mode(rel):
     text_suffixes = {".py", ".md", ".json", ".cff", ".yml", ".yaml", ".toml"}
     if rel.startswith(("data/", "attachments/", "audit/", "results/")):
         return True
+    if os.path.basename(rel) in {".gitattributes", ".gitignore", ".env.example"}:
+        return False
     return os.path.splitext(rel)[1].lower() not in text_suffixes
 
 
