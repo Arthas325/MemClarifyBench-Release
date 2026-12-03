@@ -2,6 +2,8 @@
 
 This guide takes a new user from a clean clone to a scored, reproducible live run. The fully annotated setup, Windows commands, failure diagnosis, and C3 details are in the [Chinese quickstart](QUICKSTART.zh-CN.md).
 
+The published `v1.0.0` tag remains the frozen archive. This quickstart and the live-run fixes are on `main`; see the [release record](RELEASE_RECORD.md) before citing a repository snapshot.
+
 ## 1. Check the package locally
 
 ```bash

@@ -1,6 +1,6 @@
 # Release Record
 
-Release date: 2026-12-03. Dataset version: 1.0.
+Release date: 2026-12-03. Dataset version: 1.0. The immutable `v1.0.0` tag remains commit `9374e88`; subsequent documentation and live-run changes are on `main` only. Do not move or recreate a published version tag when updating the repository. Current `main` CI: run `47055827573`, commit `d93bcfc157bd5f2e7fe689913a5955f4bcc5004f`.
 
 ## Verification environment
 

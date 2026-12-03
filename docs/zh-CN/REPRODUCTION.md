@@ -1,6 +1,8 @@
 # 深度复现说明
 
-本文面向已完成 [快速开始](QUICKSTART.md)、并希望扩展 harness、条件、case 数与评分流程的使用者。所有命令均从仓库根目录运行。
+本文面向已完成 [快速开始](../QUICKSTART.zh-CN.md)、并希望扩展 harness、条件、case 数与评分流程的使用者。所有命令均从仓库根目录运行。
+
+**定位：**本文对应 `main` 上的增强复现入口。`v1.0.0` 标签是数据与形式化结果的冻结归档，不随下列文档更新而移动。
 
 ## 1. 三层证据要分清
 
@@ -23,7 +25,7 @@ python -m unittest discover -s code/tests -v
 python run.py runner.par_batch --cases 1 --conditions NoMem --agent codex --check --jobs 1
 ```
 
-`--check` 是只读预览：打印 config 指纹和计划单元数，不调用 Agent，也不向运行目录写入 claim。
+`--check` 是只读预览：打印 config 指纹和计划单元数，不调用 Agent，也不向运行目录写入 claim。C3 的只读预览还会从外部工作目录实际启动一次本地 MCP server，完成 `initialize` / `tools/list`，但不访问远程记忆服务。
 
 预期：
 

@@ -1699,7 +1699,7 @@
   },
   {
    "path": "code/runner/adapters/claude_adapter.py",
-   "bytes": 20693,
+   "bytes": 21085,
    "sha256": "f7a6c40823cd2869fcbec068cfc1285f95766961c5a5295d7fc9ea459e6af422"
   },
   {
@@ -1714,7 +1714,7 @@
   },
   {
    "path": "code/runner/adapters/openclaw_adapter.py",
-   "bytes": 80926,
+   "bytes": 82464,
    "sha256": "8da5dc8bffb3d4d8f5619ad09043bf1d364ef76740c9efbb2cccefe7218ae231"
   },
   {
@@ -1784,12 +1784,12 @@
   },
   {
    "path": "code/runner/llm_cover.py",
-   "bytes": 6568,
+   "bytes": 6728,
    "sha256": "3d7682437471fba4dd0afcd042327408959e226fb7ad1007e5f62a150d9e990f"
   },
   {
    "path": "code/runner/llm_judge.py",
-   "bytes": 9016,
+   "bytes": 9224,
    "sha256": "393da60686b9ca9778cc186608a26f3f95aaced16cb8d471c46653e96bba80ef"
   },
   {
@@ -1874,7 +1874,7 @@
   },
   {
    "path": "code/runner/personas.py",
-   "bytes": 12635,
+   "bytes": 12824,
    "sha256": "3cd9c71ad870063fe2c2de140aa894e34366a8d4dc70cbc30b552ded49873a6b"
   },
   {
@@ -1984,8 +1984,8 @@
   },
   {
    "path": "data/dataset_guide_zh.md",
-   "bytes": 17748,
-   "sha256": "a46d9fb8a6d6b220b5769952bea196e8bc1d32207d70c6fdabfc439c468c0fed"
+   "bytes": 17741,
+   "sha256": "9dc9ad8c55fd8c03d13e972d31b4400e2021b433e9d7053cf418043481864325"
   },
   {
    "path": "data/persona_coarse.json",
@@ -2009,23 +2009,23 @@
   },
   {
    "path": "docs/QUICKSTART.md",
-   "bytes": 5086,
-   "sha256": "e1c59704b26775feb76f1ec8c70fa3641886b12c23511a4fd57d793936932eca"
+   "bytes": 5277,
+   "sha256": "2ba5db4abf614ba7fdbdba0b2d6c0b39d9ddeed63869587ca65a46f537466c40"
   },
   {
    "path": "docs/QUICKSTART.zh-CN.md",
-   "bytes": 15528,
-   "sha256": "8c8f64933187a7ba0a1b73c01670ac4f0f67e0413d48ac4b05e0c8f9846adbb5"
+   "bytes": 15522,
+   "sha256": "4da530769849a95b90cb765fac199572f7aca49c9aa5e6e157e7b72b3d486f29"
   },
   {
    "path": "docs/RELEASE_RECORD.md",
-   "bytes": 2770,
-   "sha256": "35746ee7b93e9ec718128ad3bd76c982411873acfa00f2636f428b66885d7581"
+   "bytes": 3056,
+   "sha256": "e006cc73b453c85b5158ccf32542a1bd87771926320bd41201a84c2e243dfb03"
   },
   {
    "path": "docs/REPRODUCTION.md",
-   "bytes": 8653,
-   "sha256": "08c9059d932a1aba4b625389920a909f8222cdc6c0eb898fd89d74b465f60c2e"
+   "bytes": 8825,
+   "sha256": "166d56b5ade9cb9a4612841c97acc74e7d304868dedcd4e5787a00c1dcaa192e"
   },
   {
    "path": "docs/RESULTS.md",
@@ -2039,48 +2039,38 @@
   },
   {
    "path": "docs/zh-CN/DATASET_CARD.md",
-   "bytes": 7199,
-   "sha256": "8bf5f05033c7f5493f38aff0a1e790c9b96dbd63f82d79a31103732a84797b24"
+   "bytes": 7206,
+   "sha256": "e45858d84e6c27cd2fb3417c67110c8fe6ba07be9701f0289113b988a8c7706b"
   },
   {
    "path": "docs/zh-CN/EVALUATION_PROTOCOL.md",
-   "bytes": 7942,
-   "sha256": "a86aa384282a32bcbdbce852626a873821263189390532cbb1843721f2ab4695"
+   "bytes": 7951,
+   "sha256": "59d2a3ccd39c856ffc7312c75754996aa12ef093151de27eea50f2e4556dda3a"
   },
   {
    "path": "docs/zh-CN/GITHUB_PUBLISHING.md",
-   "bytes": 5180,
-   "sha256": "b52837c8087fadbc6347a845b45e93bfa61cd3359dc7b93f23611eedfd3be4fa"
+   "bytes": 5710,
+   "sha256": "7ca2f2d37495b1bd9de5f1a93295acd0851fa7df1b5bbdb989bc39afe801fdbb"
   },
   {
    "path": "docs/zh-CN/README.md",
-   "bytes": 5290,
-   "sha256": "a342640249e28b3f538639c9a4075efe4495895d25c3886f1a967153f96ffdcb"
+   "bytes": 5311,
+   "sha256": "fa43106ff940ce04829142f56fd4e81c262c5eb6b3cc87500e212c246a0e3fa5"
   },
   {
    "path": "docs/zh-CN/REPRODUCTION.md",
-   "bytes": 8983,
-   "sha256": "519d459119c5d75c2041576b7672b803e70c2e4960b5b7c43eaa73240201055f"
+   "bytes": 9303,
+   "sha256": "b4b42f2fd9f37f94514313729322ce4c12b3ed2eacd8d3b2aed4dbbae7912857"
   },
   {
    "path": "docs/zh-CN/RESULTS.md",
-   "bytes": 5739,
-   "sha256": "2b0a3dff73865e2322deb03d75d05633c2c6ab2cb4c75e9fb5ce22f4065bfbbc"
+   "bytes": 5928,
+   "sha256": "d7ccf53322496942fe7431d0be6cd52b08eecb8cebe30b974d5746c7a626f020"
   },
   {
    "path": "docs/zh-CN/SECURITY_AND_LICENSING.md",
    "bytes": 4300,
    "sha256": "fa643125f50bd0aea43444eb25952af088cdf275f12bf4c8ba16d18ddbd8308e"
-  },
-  {
-   "path": "reproduction/browser-probe.png",
-   "bytes": 31637,
-   "sha256": "f3f45db65ee51a59c0472044e47e27c4f1bb06e3da68deced412c5cf53405bb0"
-  },
-  {
-   "path": "reproduction/github_api_upload.py",
-   "bytes": 7402,
-   "sha256": "f697f778fdb22c60419b08103c494f1623e6df5cb7e14ae7dab9a56640759322"
   },
   {
    "path": "requirements-analysis.txt",

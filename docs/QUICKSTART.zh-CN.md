@@ -185,7 +185,7 @@ python run.py --env-file /absolute/path/to/private.env runner.evaluate_traces --
 
 `$EXP_ROOT/scores/quickstart_scores.json` 保存逐 case 评分，`quickstart_scores_aggregate.json` 保存按条件汇总的指标。应先检查这两个文件，再扩大 case 数。
 
-### 本次发布前实测
+### 发布前实测
 
 在 Windows、Python 3.12.3、Codex CLI 0.166.0 上，用发布时的控制模型执行同一条双条件 quickstart，两个单元均得到计划。Oracle-P 的最终计划使用了 P 记忆中的收件人及邮箱；该 M 点没有再次询问。NoMem 的覆盖统计出现差异是合理的：Oracle-P 中 `M_coverage=0` 表示已消化该点，NoMem 中覆盖非零表示该点确实需要问。相同双条件流程另行在 case 2 的最终发布快照上通过：两个单元均产出计划，且都能通过 `runner.evaluate_traces` 重新评分。这些都只是链路验收结果，**不是论文主表数字**，也不代表模型总体能力或条件优劣。
 

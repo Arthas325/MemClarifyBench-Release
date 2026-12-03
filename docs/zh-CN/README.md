@@ -6,13 +6,13 @@ Memory-Guided Clarification Benchmark v1.0 是一个面向办公智能体的中�
 
 ## 先看哪里
 
-- [快速开始](QUICKSTART.md)：从克隆、配置控制模型与 Codex、配置预检、双条件实跑到重新评分。
+- [快速开始](../QUICKSTART.zh-CN.md)：从克隆、配置控制模型与 Codex、配置预检、双条件实跑到重新评分。
 - [数据集卡](DATASET_CARD.md)：数据集结构、字段、示例、构建证据边界和已知限制。
 - [评测协议](EVALUATION_PROTOCOL.md)：条件、输入隔离、会话流程、全部核心指标和统计口径。
 - [复现说明](REPRODUCTION.md)：离线校验、运行痕迹、正式表的证据边界和高级运行参数。
 - [结果说明](RESULTS.md)：正式结果表、可支持的结论、不可支持的结论。
 - [安全与许可](SECURITY_AND_LICENSING.md)：凭据、原始轨迹、数据与代码许可。
-- [发布记录](RELEASE_RECORD.md)：本版本实际完成的验证。
+- [发布记录](../RELEASE_RECORD.md)：本版本实际完成的验证。
 
 ## 数据集速览
 
@@ -49,7 +49,7 @@ Memory-Guided Clarification Benchmark v1.0 是一个面向办公智能体的中�
 
 ## 最小演练
 
-在线运行前，先完成[快速开始](QUICKSTART.md)中的配置预检。配置完成后：
+在线运行前，先完成[快速开始](../QUICKSTART.zh-CN.md)中的配置预检。配置完成后：
 
 ```bash
 python run.py --env-file private.env runner.par_batch \

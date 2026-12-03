@@ -1,5 +1,7 @@
 # Reproduction Guide
 
+The frozen released dataset and formal tables remain at tag `v1.0.0`. The workflow below reflects the enhanced live-run entry points on `main` and does not move that tag.
+
 ## 1. What can be verified without external services
 
 Use Python 3.12 or newer. The offline checks require only the standard library:
