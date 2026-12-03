@@ -567,13 +567,17 @@ def main():
     if injection == "mcp":
         from .memory.batch_c3 import check_route_b
         from .memory.tac_client import TacClient, TacError
-        if find_spec("websockets") is None:
-            raise SystemExit("injection=mcp needs websockets; install requirements-live.txt")
         if a.check or a.probe:
+            # The setup preview launches only the local stdio MCP server. Remote retrieval
+            # and Agent adapters require live dependencies; checking those here would make
+            # a read-only CI check depend on optional packages.
             _, detail = check_route_b(live=False)
             print("C=3 (mcp): %s; k=%d%s" % (
                 detail, C3_K, " (read-only preview)" if a.check else ""))
         else:
+            if find_spec("websockets") is None:
+                raise SystemExit(
+                    "injection=mcp needs websockets; install requirements-live.txt")
             try:
                 c3_token = TacClient("u_launch_check").token
                 c3_token, detail = check_route_b(token=c3_token, live=True)
