@@ -2,6 +2,8 @@
 
 Public release of the office-agent clarification benchmark (version 1.0, 2026-12-03). The benchmark asks whether an agent can distinguish (M) ambiguity that the user's prior memory can resolve from (I) ambiguity that the user must decide in the current interaction.
 
+Primary public repository: https://github.com/Arthas325/MemClarifyBench-Release
+
 ## Start here
 
 - [Dataset card](docs/DATASET_CARD.md): composition, fields, provenance, audit scope, and known limitations.
