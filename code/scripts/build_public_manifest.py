@@ -12,6 +12,7 @@ import hashlib
 import json
 import os
 import sys
+from pathlib import Path
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MANIFEST_NAMES = {"MANIFEST.json", "SHA256SUMS.txt"}
@@ -19,12 +20,20 @@ TOP_PRIORITY = (".env.example", ".gitattributes", ".gitignore", "CITATION.cff",
                 "LICENSE-CODE", "LICENSE-DATA", "README.md", "MANIFEST.json")
 
 
+def exact_bytes_mode(rel):
+    text_suffixes = {".py", ".md", ".json", ".cff", ".yml", ".yaml", ".toml"}
+    if rel.startswith(("data/", "attachments/", "audit/", "results/", "code/scripts/")):
+        return True
+    return os.path.splitext(rel)[1].lower() not in text_suffixes
+
+
 def sha256(path):
-    digest = hashlib.sha256()
-    with open(path, "rb") as stream:
-        for block in iter(lambda: stream.read(1024 * 1024), b""):
-            digest.update(block)
-    return digest.hexdigest()
+    path = Path(path)
+    rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
+    raw = path.read_bytes()
+    if not exact_bytes_mode(rel):
+        raw = raw.replace(b"\r\n", b"\n")
+    return hashlib.sha256(raw).hexdigest()
 
 
 def is_ignored(path):

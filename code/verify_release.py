@@ -59,6 +59,32 @@ def sha256(path):
     return h.hexdigest()
 
 
+def canonical_sha256(path):
+    """Hash text with line endings normalized; binary artifacts remain byte-exact.
+
+    Public Git clients may check out LF or CRLF according to platform conventions. That
+    does not change Python source, Markdown, or JSON semantics. Dataset fixtures, Office
+    files, results, and review records are verified as exact bytes elsewhere.
+    """
+    rel = path.relative_to(ROOT).as_posix()
+    if exact_bytes_mode(rel):
+        return sha256(path)
+    data = path.read_bytes().replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
+
+
+def exact_bytes_mode(rel):
+    """Exact-byte paths include dataset, fixtures, review, formal results, and scripts.
+
+    Source code and prose may follow line-ending conventions. Scripts are byte-exact so
+    that the shipped release tooling cannot change unnoticed.
+    """
+    text_suffixes = {".py", ".md", ".json", ".cff", ".yml", ".yaml", ".toml"}
+    if rel.startswith(("data/", "attachments/", "audit/", "results/", "code/scripts/")):
+        return True
+    return Path(rel).suffix.lower() not in text_suffixes
+
+
 def read_dataset():
     path = DATA / "dataset.csv"
     raw = path.read_bytes()
@@ -213,9 +239,11 @@ def verify_manifest():
     for entry in entries:
         path = ROOT / entry["path"]
         require(path.is_file(), "manifest target is missing: %s" % entry["path"])
-        require(path.stat().st_size == entry["bytes"],
-                "manifest size mismatch: %s" % entry["path"])
-        require(sha256(path) == entry["sha256"],
+        rel = path.relative_to(ROOT).as_posix()
+        if exact_bytes_mode(rel):
+            require(path.stat().st_size == entry["bytes"],
+                    "manifest size mismatch: %s" % entry["path"])
+        require(canonical_sha256(path) == entry["sha256"],
                 "manifest hash mismatch: %s" % entry["path"])
     private_prefixes = (
         ROOT / "release",
