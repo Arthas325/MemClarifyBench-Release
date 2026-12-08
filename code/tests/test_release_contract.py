@@ -6,6 +6,7 @@ from pathlib import Path
 
 CODE = Path(__file__).resolve().parent.parent
 ROOT = CODE.parent
+sys.dont_write_bytecode = True
 sys.path.insert(0, str(CODE))
 
 from runner.config import ALL_CONDITIONS, batch_key, normalize_injection, split_condition
@@ -129,6 +130,26 @@ class LiveConfigurationContractTests(unittest.TestCase):
                     sys.modules.pop(name)
                 from runner import config as restore_config
                 restore_config.apply_virtual_today()
+
+
+class ReleaseIntegrityContractTests(unittest.TestCase):
+    def test_manifest_binds_exact_fixture_bytes(self):
+        import hashlib
+        import json
+        manifest = json.loads((ROOT / "MANIFEST.json").read_text(encoding="utf-8"))
+        fixture = next(
+            entry for entry in manifest["files"]
+            if entry["path"] == "attachments/files/id_13/id_13_支付回调故障复盘.md"
+        )
+        actual = hashlib.sha256((ROOT / fixture["path"]).read_bytes()).hexdigest()
+        self.assertEqual(fixture["sha256"], actual)
+
+    def test_release_metadata(self):
+        import json
+        manifest = json.loads((ROOT / "MANIFEST.json").read_text(encoding="utf-8"))
+        self.assertEqual(manifest["release_version"], "1.0.1")
+        self.assertEqual(manifest["public_base"], "v1.0.1")
+        self.assertNotIn(manifest["generated_for_commit"], {"", "CI_UNBOUND"})
 
 
 class CredentialBoundaryTests(unittest.TestCase):

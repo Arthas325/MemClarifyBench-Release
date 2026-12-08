@@ -17,8 +17,13 @@ import hashlib
 import io
 import json
 import math
+import os
 import subprocess
+import sys
 from pathlib import Path
+
+# A verification run must be read-only with respect to package contents.
+sys.dont_write_bytecode = True
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -110,13 +115,13 @@ def committed_digests(rel):
 
 
 def exact_bytes_mode(rel):
-    """Exact-byte paths include dataset, fixtures, review, formal results, and scripts.
+    """The release manifest binds every distributed file by its exact bytes.
 
-    Source code and prose may follow line-ending conventions. Scripts are byte-exact so
-    that the shipped release tooling cannot change unnoticed.
+    In particular, Markdown and YAML attachment fixtures must keep the same hashes as the
+    dataset release rather than being canonicalized differently in the manifest.
     """
-    text_suffixes = {".py", ".md", ".json", ".cff", ".yml", ".yaml", ".toml"}
-    return Path(rel).suffix.lower() not in text_suffixes
+    del rel
+    return True
 
 
 def read_dataset():
@@ -264,8 +269,52 @@ def verify_results():
             "the empty Ma et al. placeholder data must never be shipped")
 
 
+def verify_markdown_links():
+    """Public docs must resolve from a clean checkout, including on hosted CI."""
+    import re
+    skip = {".git", "release", "reproduction/work", "__pycache__"}
+    for page in ROOT.rglob("*.md"):
+        relative = page.relative_to(ROOT).as_posix()
+        if any(part in skip for part in page.relative_to(ROOT).parts):
+            continue
+        for target in re.findall(r"\[[^\]]*\]\(([^)]+)\)", page.read_text(encoding="utf-8")):
+            target = target.strip().strip("<>")
+            if target.startswith(("http://", "https://", "mailto:", "#")):
+                continue
+            local = target.split("#", 1)[0]
+            if local and not (page.parent / local).resolve().exists():
+                raise CheckFailed("broken Markdown link in %s: %s" % (relative, target))
+
+
+def verify_html_entry():
+    import re
+    page = ROOT / "docs" / "LOCAL_PREVIEW.html"
+    require(page.is_file(), "local HTML entry is missing")
+    text = page.read_text(encoding="utf-8")
+    require("<script" not in text.lower(), "local HTML entry must remain script-free")
+    for target in re.findall(r"(?:href|src)=[\"']([^\"']+)", text):
+        if target.startswith(("http://", "https://", "#")):
+            continue
+        require((page.parent / target.split("#", 1)[0]).exists(),
+                "broken local HTML link: %s" % target)
+
+
 def verify_manifest():
     manifest = json.loads((ROOT / "MANIFEST.json").read_text(encoding="utf-8"))
+    require(manifest.get("schema_version") == 2, "manifest schema must be version 2")
+    require(manifest.get("release_version") == "1.0.1", "manifest must declare release 1.0.1")
+    require(manifest.get("public_base") == "v1.0.1",
+            "public reference data must use immutable tag v1.0.1")
+    require(manifest.get("dataset_sha256") == DATASET_SHA256,
+            "manifest dataset hash differs from the frozen dataset")
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        if manifest.get("generated_for_commit") not in ("UNCOMMITTED", "CI_UNBOUND"):
+            bound = subprocess.run(
+                ["git", "log", "-1", "--format=%H", "--", "MANIFEST.json"],
+                cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True,
+            )
+            require(bound.returncode == 0 and bound.stdout.strip() == manifest["generated_for_commit"],
+                    "manifest commit binding does not match the commit that last changed MANIFEST.json")
     entries = manifest["files"]
     checkout_lf = (ROOT / "data" / "dataset.csv").read_bytes().count(b"\r\n") == 0
     require(len(entries) > 300, "manifest is unexpectedly short")
@@ -278,11 +327,7 @@ def verify_manifest():
         if exact_bytes_mode(rel):
             require(path.stat().st_size == entry["bytes"],
                     "manifest size mismatch: %s" % entry["path"])
-        # Markdown under attachments/ is a benchmark fixture whose internal CRLF is data, not
-        # a checkout style. It is still bound to the exact committed blob. Public prose and
-        # source code keep the canonical LF check.
-        fixture_text = rel.startswith("attachments/files/") and path.suffix.lower() == ".md"
-        digest = (sha256(path) if fixture_text else canonical_sha256(path))
+        digest = sha256(path)
         require(digest in accepted_manifest_digests(entry, checkout_lf),
                 "manifest hash mismatch: %s" % entry["path"])
     # The Git tree, not this local mirror, defines the public file set. Symbols and scratch
@@ -330,11 +375,14 @@ def main():
     attachments = verify_attachments(with_requirements)
     verify_audit()
     verify_results()
+    verify_markdown_links()
+    verify_html_entry()
     verify_manifest()
     print("PASS dataset: 200 cases, 1,023 points, 1,152 memories")
     print("PASS attachments: %d indexed files across 128 cases" % attachments)
     print("PASS human review: 40 cases, 152/198, 114/118, 60/61")
     print("PASS formal results: 7 tables and 33 seed-provenance rows")
+    print("PASS documentation: all local Markdown and HTML links resolve")
     print("PASS manifest: every packaged file matches its SHA-256")
     return 0
 

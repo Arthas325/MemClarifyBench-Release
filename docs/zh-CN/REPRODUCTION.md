@@ -84,7 +84,7 @@ python run.py --env-file private.env runner.par_batch \
 | `attachments_provided` | Agent 实际看见的文件名 |
 | `memory_injected` | Prompt 行实际呈现的记忆内容 |
 | `turns[]` | 原始输出、解析结果、问题与回答、route、匹配 |
-| `simulator` | 模拟用户模型与 persona 对齐状态 |
+| `simulator` | 模拟用户模型与回答材料设置；正常事实来自命中点的参考材料 |
 | `native_memory_delivery` / `native_memory_control` | C2 投递与隔离证据 |
 | `mcp_delivery` | C3 检索、块长度、harness 挂载 |
 | `wrote_files` | 边界检查中发现的 Agent 写入 |

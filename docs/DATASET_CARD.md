@@ -61,7 +61,7 @@ The full case, fixed simulator answers, and all attachments are in the release. 
 
 The data card `data/dataset_guide_zh.md` documents the intended five-stage pipeline: source scenario selection, generation of queries and attachment specifications, generation of candidate ambiguity points followed by M selection, construction of P and I answers plus N/I memories, and human review after initial runs.
 
-The available evidence does **not** support claiming that every stage has a complete machine-readable construction log. The released snapshot preserves the frozen CSV, attachments, index, persona answers, and review records. Missing raw candidate pools and some generation intermediates must be reported as provenance limitations, not reconstructed after the fact.
+The available evidence does **not** support claiming that every stage has a complete machine-readable construction log. The released snapshot preserves the frozen CSV, attachments, index, fixed point-level answers, and review records. Missing raw candidate pools and some generation intermediates must be reported as provenance limitations, not reconstructed after the fact.
 
 The 40-case human review covers 198 dataset points and 118 independently written human points. It reports:
 

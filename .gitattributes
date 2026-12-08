@@ -19,6 +19,7 @@ requirements-*.txt text eol=lf
 data/dataset.csv -text
 
 # Synthetic fixtures include deliberate encodings and must not be line-ending converted.
+# The fixture override comes after the global text rules because later patterns win.
 attachments/** -text
 audit/human_review/** -text
 results/formal/** -text

@@ -2,7 +2,7 @@
 
 This guide takes a new user from a clean clone to a scored, reproducible live run. The fully annotated setup, Windows commands, failure diagnosis, and C3 details are in the [Chinese quickstart](QUICKSTART.zh-CN.md).
 
-The published `v1.0.0` tag remains the frozen archive. This quickstart and the live-run fixes are on `main`; see the [release record](RELEASE_RECORD.md) before citing a repository snapshot.
+The published `v1.0.0` tag remains the initial frozen archive. The planned `v1.0.1` maintenance release adds the runnable live path, bilingual documentation, and stricter integrity checks while retaining the same dataset bytes. See the [release record](RELEASE_RECORD.md) before citing a repository snapshot.
 
 ## 1. Check the package locally
 
@@ -104,3 +104,15 @@ Do not put two `config_fp` values, different simulator models, or different virt
 C3 also needs `TAC_MEMORY_BASE` and `TAC_MEMORY_TOKEN`; see the [Chinese quickstart](QUICKSTART.zh-CN.md#7-mcp-c3-记忆通道). `NoMem` is invalid with `--injection mcp`. These constraints are checked at startup rather than after an expensive first model turn.
 
 The formal table came from one base-model configuration. A new harness/model run is a new evaluation, not a recreation of the published row. Report it separately and preserve the settings above.
+
+## 7. Troubleshooting and scope
+
+| Symptom | Check first |
+|---|---|
+| `verify_release.py` reports a manifest mismatch | Use a clean checkout of the cited tag; do not regenerate manifests while investigating. |
+| A live probe fails before a model call | Confirm the endpoint, model ID, executable path, and environment-file spelling. Do not paste a key into an issue. |
+| The agent produces plans but reads no attachment | Rerun the probe with `EXP_ATTACHMENT_LIVE_CHECK=1`; inspect staging and `wrote_files`. |
+| A new run has a different `config_fp` | Treat it as a separate result; never merge it into `results/formal/`. |
+| Reviewing the formal result traceability | Public provenance identifies source archives but intentionally omits raw traces. The controlled reviewer package contains the trace-level evidence. |
+
+The benchmark evaluates clarification behavior under recorded harness configurations and conditions. It is not a ranking of products or models, a measure of final-document quality, or a sample of real-user prevalence.

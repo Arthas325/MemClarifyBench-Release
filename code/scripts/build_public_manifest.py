@@ -14,15 +14,37 @@ import os
 import sys
 from pathlib import Path
 
+# Running this script must not add bytecode to the tree it is about to hash.
+sys.dont_write_bytecode = True
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MANIFEST_NAMES = {"MANIFEST.json", "SHA256SUMS.txt"}
 TOP_PRIORITY = (".env.example", ".gitattributes", ".gitignore", "CITATION.cff",
-                "LICENSE-CODE", "LICENSE-DATA", "README.md", "MANIFEST.json")
+                "LICENSE-CODE", "LICENSE-DATA", "README.md", "CHANGELOG.md",
+                "CONTRIBUTING.md", "USAGE.md", "MANIFEST.json")
+
+
+def committed_manifest_commit():
+    """On CI, bind the verified manifest to the commit that contains it."""
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return "UNCOMMITTED"
+    import subprocess
+    result = subprocess.run(["git", "log", "-1", "--format=%H", "--", "MANIFEST.json"],
+                            cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    if result.returncode:
+        return "CI_UNBOUND"
+    return result.stdout.strip() or "CI_UNBOUND"
 
 
 def exact_bytes_mode(rel):
-    text_suffixes = {".py", ".md", ".json", ".cff", ".yml", ".yaml", ".toml"}
-    return os.path.splitext(rel)[1].lower() not in text_suffixes
+    """Hash every published file by its work-tree bytes.
+
+    Attachments and formal result files are contract fixtures whose exact hashes are cited
+    by the reviewer package. Canonical newline hashing here would silently change their
+    published evidence hashes.
+    """
+    del rel
+    return True
 
 
 def sha256(path):
@@ -59,11 +81,16 @@ def git_public_paths():
             # .gitignore is not inherited from a staged target after a local materialization
             # step. Apply the public-tree boundary explicitly, not only through Git's status.
             normalized = rel.replace("\\", "/")
+            parts = normalized.split("/")
             if normalized in (".env",) or normalized.startswith((
                     "release/", "reproduction/source_snapshot/", "reproduction/work/",
                     "reproduction/cache/", "reproduction/generated/")):
                 continue
-            if normalized.startswith("code/runstore/"):
+            if normalized.startswith("code/runstore/") or (
+                    normalized.startswith("reproduction/")
+                    and (normalized.endswith((".png", "_upload.py"))
+                         or parts[1:2] == ["git_prepare_release_candidate.py"]
+                         or parts[1:2] == ["git_sync_candidate_files.ps1"])):
                 continue
             paths.append(full)
     return sorted(set(paths), key=lambda p: os.path.relpath(p, ROOT).replace(os.sep, "/"))
@@ -85,7 +112,11 @@ def main():
         rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
         entries.append({"path": rel, "bytes": os.path.getsize(path), "sha256": sha256(path)})
     manifest = {
-        "schema_version": 1,
+        "schema_version": 2,
+        "release_version": "1.0.1",
+        "public_base": "v1.0.1",
+        "generated_for_commit": os.environ.get("RELEASE_COMMIT_SHA") or committed_manifest_commit(),
+        "dataset_sha256": "624a9464928859b67df45997a833eeee0bf7537673c37ccfd4741b3342eab9e0",
         "generated_by": "Memory-Guided Clarification Benchmark public tree",
         "files": entries,
     }

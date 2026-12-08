@@ -43,7 +43,7 @@
 
 ## 4. 数据许可
 
-合成数据（`data/dataset.csv`、`data/persona_coarse.json`、`attachments/files/**`）采用 [Creative Commons Attribution 4.0 International（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/)。
+合成数据（`data/dataset.csv`、`attachments/files/**`）采用 [Creative Commons Attribution 4.0 International（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/)。
 
 允许共享与改编，包括商业使用，但须保留数据集名称、版本、来源链接及修改说明，且不得暗示作者认可某个衍生 benchmark。具体见 [`LICENSE-DATA`](../../LICENSE-DATA)。
 

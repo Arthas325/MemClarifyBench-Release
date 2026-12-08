@@ -16,7 +16,7 @@ The private source audit file, generated ZIPs, credentials, caches, and raw trac
 | Results summary | [`docs/RESULTS.md`](RESULTS.md) |
 | Downloadable v1.0 archive | GitHub Releases, tag `v1.0.0` |
 
-The package attribution is Xinyan Hu. Public commits use `Xinyan Hu <1802722861@qq.com>`.
+The package attribution is Xinyan Hu. Public commits use the maintainer's GitHub-account name `Xinyan Hu`. Contact and affiliation should be added only after the author fixes the submission metadata; do not publish an email address as public author metadata without explicit consent.
 
 ## 2. Verify before publishing
 
@@ -24,10 +24,10 @@ Run from the repository root:
 
 ```bash
 python verify_release.py
-python -m code.scripts.check_dataset
-python -m unittest discover -s code/tests -v
-python run.py runner.par_batch --cases 1 --conditions NoMem --agent codex --check --jobs 1
-python run.py --env-file private.env runner.par_batch --cases 1 --conditions NoMem --agent codex --probe --jobs 1
+python -B -m code.scripts.check_dataset
+python -B -m unittest discover -s code/tests -v
+python -B run.py runner.par_batch --cases 1 --conditions NoMem --agent codex --check --jobs 1
+python -B run.py --env-file private.env runner.par_batch --cases 1 --conditions NoMem --agent codex --probe --jobs 1
 ```
 
 The fifth command requires private configuration; it checks the control endpoint and Codex/provider wiring without running a benchmark case. The first four are read-only or offline. The GitHub Actions workflow runs the offline checks on Python 3.12 and 3.13.
@@ -49,7 +49,7 @@ A separate repository, [Arthas325/MemClarifyBench](https://github.com/Arthas325/
 
 ## 4. Git LFS
 
-The attached files are all far below GitHub's per-file limit, and the whole repository is approximately 8 MB unpacked. LFS is unnecessary. Do not commit the release ZIP into the working tree as a duplicate of the data; attach it to the GitHub Release.
+The attached files are all far below GitHub's per-file limit, and the whole repository is approximately 96 MB unpacked including its maintained history. LFS is unnecessary. Do not commit the release ZIP into the working tree as a duplicate of the data; attach it to the GitHub Release.
 
 ## 5. v1.0.0 Release
 
@@ -72,6 +72,8 @@ Both assets must remain outside the Git tree. The ZIP checksum must be compared 
 ## 7. Privacy check
 
 The public Git history must not contain a credential. If a secret is accidentally committed and pushed, rotate it first, then remove it from Git history and purge cached GitHub references. Merely deleting the file in a later commit is insufficient. Never include the private `reproduction/source_snapshot/SOURCE_SNAPSHOT.json`, raw model traces, or private deployment configuration.
+
+The 2026-12-07 candidate audit scanned the public worktree and available history for API-key and token shapes, private service hosts, profile paths, Office external links, malformed Office archives, and text encoding damage. The public tree reports no credential-shaped match. This is a screening result, not proof that every possible sensitive string is absent. The reviewer package retains raw traces with model aliases and one failed-request private host; those traces stay outside the public repository and require controlled reviewer access.
 
 ## 8. Archive and cite
 

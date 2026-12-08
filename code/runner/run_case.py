@@ -397,9 +397,9 @@ def run(case_id, agent_name, condition, max_turns=MAX_TURNS, model=None,
         "simulator": {
             "mode": sim_mode,
             "class": type(sim).__name__,
-            # which persona source produced the answers: aligned (one answer per current
-            # atomic point) or legacy (pre-split table). Never let a batch mix them silently.
-            "persona_source": getattr(sim, "persona_source", None),
+            # Answer material is condition-independent: a hit M point uses its P memory,
+            # and a hit I point uses preset_answer. No separate profile is read here.
+            "answer_basis": "M=P_memory;I=preset_answer",
             "model": getattr(getattr(sim, "client", None), "model", None),
         },
         "started_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
